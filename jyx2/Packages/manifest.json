@@ -10,6 +10,7 @@
     "com.unity.sharp-zip-lib": "https://gitee.com/ookk47oo/com.unity.sharp-zip-lib.git",
     "com.unity.textmeshpro": "3.0.7",
     "com.unity.timeline": "1.7.7",
+    "com.unity.toolchain.win-x86_64-linux-x86_64": "2.0.11",
     "com.unity.ugui": "1.0.0",
     "com.yasirkula.simplefilebrowser": "https://gitee.com/ookk47oo/UnitySimpleFileBrowser.git",
     "com.unity.modules.ai": "1.0.0",
