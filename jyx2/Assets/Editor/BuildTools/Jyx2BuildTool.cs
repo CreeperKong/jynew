@@ -76,9 +76,6 @@ namespace Jyx2Editor.BuildTool
             }
                     
             
-            //生成ab包
-            BuildPipeline.BuildAssetBundles("Assets/StreamingAssets", BuildAssetBundleOptions.ChunkBasedCompression, buildTarget);
-
             //设置参数
             SetBuildParams(buildTargetGroup);
 

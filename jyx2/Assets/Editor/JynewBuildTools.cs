@@ -9,9 +9,6 @@ using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using Jyx2.MOD.ModV2;
 using TMPro.EditorUtilities;
-#if UNITY_STANDALONE_OSX
-using UnityEditor.OSXStandalone;
-#endif
 using UnityEditor.SceneManagement;
 using Tools = Jyx2.Middleware.Tools;
 
@@ -26,7 +23,7 @@ namespace Editor
     /// </summary>
     public static class JynewBuildTools
     {
-        [MenuItem("一键打包/Windows64")]
+        [MenuItem("Tools/Player 构建/Windows64")]
         private static void BuildWindows()
         {
             new JynewBuilder().Build(BuildTarget.StandaloneWindows64, "windowsbuild", "wuxia_launch.exe");
@@ -45,16 +42,15 @@ namespace Editor
                 outputDir,
                 "wuxia_launch.exe",
                 BuildOptions.None,
-                openExplorer: false,
-                generateXLua: false);
+                openExplorer: false);
             EditorApplication.Exit(ok ? 0 : 1);
         }
-        [MenuItem("一键打包/Windows64 Dev", false, 2000)]
+        [MenuItem("Tools/Player 构建/Windows64 Dev", false, 2000)]
         private static void BuildWindowsDev()
         {
             new JynewBuilder().Build(BuildTarget.StandaloneWindows64, "windowsbuild", "wuxia_launch.exe", BuildOptions.Development | BuildOptions.AllowDebugging);
         }
-        [MenuItem("一键打包/Android")]
+        [MenuItem("Tools/Player 构建/Android")]
         private static void BuildAndroid()
         {
             string currentDate = DateTime.Now.ToString("yyyyMMdd");
@@ -65,7 +61,7 @@ namespace Editor
             new JynewBuilder().Build(BuildTarget.Android, "", apkName);
         }
         
-        [MenuItem("一键打包/TapTap Android")]
+        [MenuItem("Tools/Player 构建/TapTap Android")]
         private static void BuildTapTapAndroid()
         {
             var currentDate = DateTime.Now.ToString("yyyyMMdd");
@@ -208,7 +204,7 @@ namespace Editor
             PlayerSettings.SplashScreen.logos = newLogos;
         }
         
-        [MenuItem("一键打包/Android Dev", false, 2000)]
+        [MenuItem("Tools/Player 构建/Android Dev", false, 2000)]
         private static void BuildAndroidDev()
         {
             string currentDate = DateTime.Now.ToString("yyyyMMdd");
@@ -219,52 +215,50 @@ namespace Editor
             new JynewBuilder().Build(BuildTarget.Android, "", apkName, BuildOptions.Development);
         }
 
-        [MenuItem("一键打包/MacOS")]
+        [MenuItem("Tools/Player 构建/MacOS")]
         private static void BuildMac()
         {
 #if UNITY_STANDALONE_OSX
-            //支持m1芯片
-            UnityEditor.OSXStandalone.UserBuildSettings.architecture = MacOSArchitecture.x64ARM64;
+            UnityEditor.OSXStandalone.UserBuildSettings.architecture = UnityEditor.Build.OSArchitecture.x64ARM64;
 #endif
             string currentDate = DateTime.Now.ToString("yyyyMMdd");
             string outputName = $"jyxOSXBuild-{currentDate}.app";
             new JynewBuilder().Build(BuildTarget.StandaloneOSX, "", outputName);
         }
         
-        [MenuItem("一键打包/MacOS Dev", false, 2000)]
+        [MenuItem("Tools/Player 构建/MacOS Dev", false, 2000)]
         private static void BuildMacDev()
         {
 #if UNITY_STANDALONE_OSX
-            //支持m1芯片
-            UnityEditor.OSXStandalone.UserBuildSettings.architecture = MacOSArchitecture.x64ARM64;
+            UnityEditor.OSXStandalone.UserBuildSettings.architecture = UnityEditor.Build.OSArchitecture.x64ARM64;
 #endif
             string currentDate = DateTime.Now.ToString("yyyyMMdd");
             string outputName = $"jyxOSXBuild-{currentDate}.app";
             new JynewBuilder().Build(BuildTarget.StandaloneOSX, "", outputName, BuildOptions.Development);
         }
         
-        [MenuItem("一键打包/iOS")]
+        [MenuItem("Tools/Player 构建/iOS")]
         private static void BuildIOS()
         {
             new JynewBuilder().Build(BuildTarget.iOS, "iOSBuild", "");
         }
         
-        [MenuItem("一键打包/iOS Dev", false, 2000)]
+        [MenuItem("Tools/Player 构建/iOS Dev", false, 2000)]
         private static void BuildIOSDev()
         {
             new JynewBuilder().Build(BuildTarget.iOS, "iOSBuild", "", BuildOptions.Development);
         }
         
-        [MenuItem("一键打包/Linux")]
+        [MenuItem("Tools/Player 构建/Linux")]
         private static void BuildLinux()
         {
-            new JynewBuilder().Build(BuildTarget.StandaloneLinux64, "LinuxBuild", "");
+            new JynewBuilder().Build(BuildTarget.StandaloneLinux64, "LinuxBuild", "wuxia_launch.x86_64");
         }
         
-        [MenuItem("一键打包/Linux Dev", false, 2000)]
+        [MenuItem("Tools/Player 构建/Linux Dev", false, 2000)]
         private static void BuildLinuxDev()
         {
-            new JynewBuilder().Build(BuildTarget.StandaloneLinux64, "LinuxBuild", "", BuildOptions.Development);
+            new JynewBuilder().Build(BuildTarget.StandaloneLinux64, "LinuxBuild", "wuxia_launch.x86_64", BuildOptions.Development);
         }
     }
 }
